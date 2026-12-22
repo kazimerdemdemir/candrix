@@ -1,5 +1,19 @@
 # Candrix
 
+## Demo
+
+
+https://github.com/user-attachments/assets/7890ced9-ec5d-49a5-be5b-daab7ce8bc94
+
+
+
+
+
+
+
+
+
+
 **Market analysis and an EMA 50 counter-trend breakout / retest strategy lab.**
 
 Candrix turns a discretionary trading idea into explicit rules that can be inspected, simulated and tested. It combines financial charts, market-data handling and a long/short strategy model in an English-language, responsive workspace.
