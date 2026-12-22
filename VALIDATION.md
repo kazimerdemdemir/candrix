@@ -10,6 +10,7 @@ Date: 22 December 2026. Project version: 0.3.1.
 | Automated unit/API total | **45 passed** |
 | Browser scenarios | **16 passed** |
 | Workflow YAML, relative documentation links and clean package | Checked locally |
+| Repository completeness and local Markdown links | Checked with `scripts/check_repository.py` |
 
 ## Strategy coverage
 
@@ -41,11 +42,14 @@ Screenshots are actual captures of the application in labelled synthetic-data mo
 
 The API and browser checks use controlled provider fixtures. No new claim is made about live-provider availability, production load, real trading performance or public deployment. The original Binance connection was checked separately during earlier development. OANDA is not connected.
 
-A GitHub Actions workflow is included but has not been run on a newly created GitHub repository by this preparation task. Its first hosted run should be inspected after upload. The local runtime used Python 3.12, Node 24 and Chromium 158. The workflow additionally requests Python 3.14; that matrix result remains to be verified on GitHub.
+A Python/Node GitHub Actions workflow is included. During the public-repository review on 22 December 2026, the uploaded repository had an unrelated Deno template with failed runs and was missing the `docs`, `tests` and `vendor` folders. The prepared update restores the required layout and supplies the intended workflow. Its first hosted run still needs to be inspected after applying that update. Local passing tests do not establish a passing hosted run.
+
+The local runtime used Python 3.12, Node 24 and Chromium 158. The workflow additionally requests Python 3.14; that matrix result remains to be verified on GitHub. Application code and trading rules are unchanged by this portfolio documentation/layout update.
 
 ## Reproduction
 
 ```bash
+python3 scripts/check_repository.py
 node --test tests/*.test.js
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 ```

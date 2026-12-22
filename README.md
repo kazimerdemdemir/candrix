@@ -1,24 +1,20 @@
 # Candrix
 
-## Demo
-
-
-https://github.com/user-attachments/assets/7890ced9-ec5d-49a5-be5b-daab7ce8bc94
-
-
-
-
-
-
-
-
-
-
 **Market analysis and an EMA 50 counter-trend breakout / retest strategy lab.**
 
 Candrix turns a discretionary trading idea into explicit rules that can be inspected, simulated and tested. It combines financial charts, market-data handling and a long/short strategy model in an English-language, responsive workspace.
 
 This is a personal FinTech portfolio project developed with AI assistance. It demonstrates product scoping, translating domain requirements into testable logic, data-source handling and validation. It is a local research prototype, not a broker execution service.
+
+## Demo
+
+https://github.com/user-attachments/assets/7890ced9-ec5d-49a5-be5b-daab7ce8bc94
+
+## For reviewers
+
+- [Visual project overview (PDF)](docs/Candrix_Project_Overview.pdf): the product, my contribution and the validation approach.
+- [Process map and acceptance criteria](docs/PROCESS_MANAGEMENT.md): how an evolving idea became an explicit workflow.
+- [Case study](docs/CASE_STUDY.md) and [validation record](docs/VALIDATION.md): decisions, evidence and remaining work.
 
 ## Preview
 
@@ -45,6 +41,12 @@ PORT=8001 python3 server.py
 ```
 
 No framework, Node package or Python package installation is required to run the app. [More setup and macOS certificate help](docs/QUICKSTART.md).
+
+If files were uploaded manually, first check that the repository includes its required folders and assets:
+
+```bash
+python3 scripts/check_repository.py
+```
 
 ## The main strategy
 
@@ -113,7 +115,7 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 
 Node 18+ is required only for JavaScript tests. The optional browser script needs Playwright and Chromium. Tests use controlled provider fixtures and do not require a real data token.
 
-A GitHub Actions workflow is included. Once uploaded, check the repository's **Actions → Tests** run; the local results do not assert that a GitHub-hosted run has already passed.
+A GitHub Actions workflow runs Python and Node tests and checks the repository layout. Once uploaded, inspect **Actions → Tests**; local results do not assert that a GitHub-hosted run has already passed. Deno is not an application or test dependency.
 
 ## Research assumptions
 
