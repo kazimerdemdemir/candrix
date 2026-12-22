@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10181d">
+  <meta name="description" content="Candrix: crypto, gold and forex charts, technical indicators and a strategy lab.">
+  <title>Candrix · Chart workspace</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/webp" href="/icon-192.webp">
+  <link rel="apple-touch-icon" href="/icon-192.webp">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/vendor/lightweight-charts.js"></script>
+  <script defer src="/analytics.js"></script>
+  <script defer src="/strategy.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Candrix home"><img src="/icon-192.webp" width="44" height="44" alt=""><span>Candrix<small>CHART WORKSPACE</small></span></a>
+      <div class="top-actions"><label class="mode-label" for="mode">Data mode</label><select id="mode"><option value="market">Market data</option><option value="demo">Sample data</option></select><button id="theme" type="button">Light theme</button></div>
+    </header>
+    <div class="intro"><div><p class="eyebrow">MARKETS & STRATEGIES</p><h1>Put your perspective on the chart.</h1><p class="sub">Crypto, gold and forex. One workspace, your own analysis.</p></div><span class="version">v0.3.1 · Counter-trend workspace</span></div>
+    <nav id="watch" class="watchlist" aria-label="Watchlist"></nav>
+    <p id="watch-status" class="small watch-status" role="status">Loading watchlist…</p>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <div class="grid">
+      <section class="workspace" aria-label="Charts">
+        <div class="panel chart-panel">
+          <div class="toolbar"><div class="selection"><label class="sr-only" for="sym">Symbol</label><select id="sym"></select><label class="sr-only" for="iv">Timeframe</label><select id="iv"><option value="1m">1 minute</option><option value="5m">5 minutes</option><option value="15m" selected>15 minutes</option><option value="30m">30 minutes</option><option value="1h">1 hour</option><option value="4h">4 hours</option><option value="1d">Daily</option></select></div><div class="chart-actions"><button id="fit" type="button" title="Fit all candles to the chart">Fit chart</button><button id="refresh" type="button">Refresh</button></div></div>
+          <div class="quote-line"><div><span id="pair-name" class="small">Bitcoin</span><div class="price"><strong id="last-price">—</strong><span id="quote-unit" class="small">USDT</span></div></div><span id="source" class="badge" aria-live="polite">Connecting</span></div>
+          <div id="inds" class="chips" aria-label="Indicators"></div>
+          <div id="ohlc" class="small ohlc">Loading candle details…</div>
+          <div class="chart-holder"><div id="main" class="chart"></div><div id="empty" class="empty"><p id="empty-text">Loading chart…</p><div id="error-actions" hidden><button id="retry" type="button">Retry</button><button id="try-demo" type="button">Try sample data</button></div></div></div>
+          <p id="status" class="small chart-status" role="status">Waiting for market data.</p>
+        </div>
+        <div class="panel indicator-panel" id="rsi-panel"><div class="panel-label"><h2>RSI <span>14 candles</span></h2><span class="small">30 / 50 / 70</span></div><div id="rsiC" class="chart"></div></div>
+        <div class="panel indicator-panel" id="macd-panel"><div class="panel-label"><h2>MACD <span>12, 26, 9</span></h2></div><div id="macdC" class="chart"></div></div>
+        <div class="panel"><div class="panel-label"><h2>Strategy performance</h2><div class="legend small"><span class="strategy-key">Strategy</span><span>Buy & hold</span></div></div><div id="eq" class="chart"></div><p class="small panel-foot" id="equity-note">Initial capital: 1,000 USDT · Closed candles only</p></div>
+        <details class="panel trade-panel"><summary>Trade history <span id="trade-count" class="small">0 closed trades</span></summary><div class="table-scroll"><table><caption class="sr-only">Closed strategy trades, times shown in UTC</caption><thead><tr><th>Side</th><th>Prior trend</th><th id="entry-time-label">Entry close (UTC)</th><th>Exit candle (UTC)</th><th>Entry price</th><th>Stop</th><th>Target</th><th>Exit price</th><th>Net return</th><th>Exit reason</th></tr></thead><tbody id="trades"><tr><td colspan="10">No closed trades yet.</td></tr></tbody></table></div><button id="export" type="button" disabled>Export trades as CSV</button></details>
+      </section>
+      <aside>
+        <section class="panel strategy-panel"><p class="eyebrow">STRATEGY LAB</p><h2 class="aside-title">Trend. Break. Retest.</h2><div class="seg" id="strat"><button type="button" data-s="ema50" aria-pressed="true">Counter-trend EMA 50 · 15m</button><button type="button" data-s="sma" aria-pressed="false">MA crossover baseline</button><button type="button" data-s="rsi" aria-pressed="false">RSI baseline</button></div><div id="ema-options" class="ema-options"><p id="trend-rule" class="small">Prior downtrend (20 &lt; 50 &lt; 200): upward break only. Prior uptrend (20 &gt; 50 &gt; 200): downward break only. EMA order is captured at the close before the breakout.</p><p class="small">Then wait for an EMA 50 retest and a close on the breakout side. The second candle has no special role. EMA 20 contact during the retest is allowed.</p><label for="stop-reference">Stop reference<select id="stop-reference"><option value="setup">Breakout + retest extreme</option><option value="breakout">First breakout extreme</option></select></label><p id="ema-rule-note" class="small">Entry at the confirmed retest close. Stop at the breakout and retest extreme. Target: 3R before costs.</p></div><div id="params"></div><div class="costs"><label for="fee">Fee per side (%)<input type="number" id="fee" min="0" max="5" step="0.01" value="0.10" inputmode="decimal"></label><label for="slippage">Slippage per side (%)<input type="number" id="slippage" min="0" max="2" step="0.01" value="0.02" inputmode="decimal"></label></div><h2 class="result-title">Backtest results</h2><dl id="stats"><div><dt>Waiting for data</dt><dd>—</dd></div></dl><p id="backtest-period" class="small"></p><p id="model-note" class="small assumptions">Paper simulation · long and short · close-based entries · maximum exposure 1× equity. The risk budget is an adjustable simulation input.</p><p class="small assumptions">Unfinished candles are excluded. Fees and slippage apply. Entry assumes execution around the confirmation close; a live fill at that exact price is not guaranteed. Drawdown uses candle-close equity.</p><p id="execution-note" class="small assumptions">Stops and targets are checked only after the entry candle. If both are touched in a later candle, the stop is assumed first. Gaps can exceed the planned loss. Spread, financing, margin and broker lot sizes are not modelled.</p></section>
+        <section id="trade-plan" class="panel snapshot"><p class="eyebrow">EMA 50 · 15 MINUTES</p><h2>Simulated trade plan</h2><dl id="plan"><div><dt>State</dt><dd>Waiting for data</dd></div></dl><p class="small">The stop follows your selected candle reference. Target: three times the entry-to-stop distance. EMA 50 must be touched; EMA 20 touches do not change the setup.</p></section>
+        <section class="panel snapshot"><p class="eyebrow">LAST CLOSED CANDLE</p><h2>Trend snapshot</h2><dl id="trend"><div><dt>EMA order</dt><dd>—</dd></div><div><dt>RSI (14)</dt><dd>—</dd></div></dl><p class="small">A summary of the EMA 20, 50 and 200 relationship and the RSI value.</p></section>
+        <section class="panel connection"><h2>Data connections</h2><div class="connection-row"><span class="dot"></span><span>Crypto</span><small>Binance · 30 sec</small></div><div class="connection-row"><span class="dot neutral"></span><span>Gold / forex</span><small>Twelve Data · 120 sec</small></div><p class="small">Gold and forex require an API key on the server. Access and latency depend on your data plan. Market data refreshes periodically.</p></section>
+      </aside>
+    </div>
+    <footer><span>Candrix · A starting point for your analysis.</span><span>TradingView Lightweight Charts™ · Copyright (с) 2023 <a href="https://www.tradingview.com" target="_blank" rel="noopener noreferrer">TradingView, Inc.</a> · v4.1.3 · <a href="/vendor/LICENSE-lightweight-charts.txt">Apache 2.0</a></span><span>Past performance does not guarantee future returns.</span></footer>
+    <noscript>Enable JavaScript in your browser to use the charts.</noscript>
+  </main>
+</body>
+</html>

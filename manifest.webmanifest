@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Candrix",
+  "short_name": "Candrix",
+  "description": "Market analysis and an EMA 50 counter-trend breakout and retest strategy lab",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0e161b",
+  "theme_color": "#152127",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/icon-192.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
